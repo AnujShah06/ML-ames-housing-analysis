@@ -6,7 +6,7 @@ library(caret)
 set.seed(512)
 
 # Load cleaned data
-analysis_data <- read.csv("data/ames_analysis_data.csv")
+analysis_data <- read.csv("Data/ames_analysis_data.csv")
 n <- nrow(analysis_data)
 
 

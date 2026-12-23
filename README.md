@@ -48,21 +48,16 @@ This project investigates how different types of interior living space affect re
 
 ```
 ames-housing-analysis/
-├── data/
-│   ├── AmesHousing.csv          # Raw data
-│   └── ames_analysis_data.csv   # Cleaned data
+├── Data/
+│   └── AmesHousing.csv          # Raw data
 ├── scripts/
 │   ├── 01_load_and_clean.R      # Data preparation
 │   ├── 02_eda.R                 # Exploratory analysis
 │   ├── 03_model_stats.R         # Statistical modeling
 │   ├── 04_model_ml.R            # ML extension
 │   └── 05_figures.R             # Generate figures
-├── output/
-│   ├── figures/                 # All plots
-│   ├── stats_results.rds        # Statistical model objects
-│   └── ml_results.rds           # ML model objects
 ├── ames_housing_analysis.R      # Combined single script
-├── portfolio_writeup.md         # Full project write-up
+├── Summary_Writeup.md           # Full project write-up
 └── README.md
 ```
 
@@ -85,6 +80,9 @@ install.packages(c("tidyverse", "car", "lmtest", "caret",
 
 ### Running the Analysis
 
+Run these from the repository root. The single script saves its results there;
+the modular scripts save to `Data/` and `output/`.
+
 **Option 1: Single script**
 ```bash
 Rscript ames_housing_analysis.R
@@ -92,12 +90,11 @@ Rscript ames_housing_analysis.R
 
 **Option 2: Modular scripts**
 ```bash
-cd scripts/
-Rscript 01_load_and_clean.R
-Rscript 02_eda.R
-Rscript 03_model_stats.R
-Rscript 04_model_ml.R
-Rscript 05_figures.R
+Rscript scripts/01_load_and_clean.R
+Rscript scripts/02_eda.R
+Rscript scripts/03_model_stats.R
+Rscript scripts/04_model_ml.R
+Rscript scripts/05_figures.R
 ```
 
 ---

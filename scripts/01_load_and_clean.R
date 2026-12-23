@@ -1,12 +1,15 @@
 # Set seed for reproducibility
 set.seed(512)
 
+# Create the output folder the later scripts write to
+dir.create("output/figures", showWarnings = FALSE, recursive = TRUE)
+
 # Load required packages
 library(tidyverse)
 
 
 # Note: R converts spaces to dots and prefixes numeric column names with X
-ames_raw <- read.csv("data/AmesHousing.csv")
+ames_raw <- read.csv("Data/AmesHousing.csv")
 
 cat("Raw data dimensions:", dim(ames_raw)[1], "rows x", dim(ames_raw)[2], "columns\n")
 
@@ -43,8 +46,8 @@ cat("Final sample size:", n_after, "\n")
 analysis_data$LogSalePrice <- log(analysis_data$SalePrice)
 
 
-write.csv(analysis_data, "data/ames_analysis_data.csv", row.names = FALSE)
-cat("\nSaved: data/ames_analysis_data.csv\n")
+write.csv(analysis_data, "Data/ames_analysis_data.csv", row.names = FALSE)
+cat("\nSaved: Data/ames_analysis_data.csv\n")
 
 # Save to global environment for subsequent scripts
 # (In production, would use saveRDS/readRDS instead)

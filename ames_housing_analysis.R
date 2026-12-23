@@ -31,7 +31,7 @@ for (pkg in required_packages) {
 
 # Load the Ames Housing dataset
 # Note: R converts spaces to dots and prefixes numeric column names with X
-ames_raw <- read.csv("AmesHousing.csv")
+ames_raw <- read.csv("Data/AmesHousing.csv")
 
 # Create analysis dataset with key variables
 # We focus on square footage predictors and sale price
@@ -103,7 +103,7 @@ cat("Significant BP test indicates heteroscedasticity (variance not constant).\n
 # Shapiro-Wilk test for normality (on a sample due to size limits)
 cat("Shapiro-Wilk Test (Full Model, sample of residuals):\n")
 set.seed(512)
-resid_sample <- sample(residuals(model_full), 5000)
+resid_sample <- sample(residuals(model_full), min(5000, n))
 sw_test <- shapiro.test(resid_sample)
 print(sw_test)
 

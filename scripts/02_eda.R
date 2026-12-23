@@ -2,7 +2,7 @@ library(tidyverse)
 library(corrplot)
 
 # Load cleaned data
-analysis_data <- read.csv("data/ames_analysis_data.csv")
+analysis_data <- read.csv("Data/ames_analysis_data.csv")
 
 
 cat("=== SUMMARY STATISTICS ===\n\n")

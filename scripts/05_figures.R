@@ -4,7 +4,7 @@ library(glmnet)
 library(scales)
 
 # Load data and results
-analysis_data <- read.csv("data/ames_analysis_data.csv")
+analysis_data <- read.csv("Data/ames_analysis_data.csv")
 stats_results <- readRDS("output/stats_results.rds")
 ml_results <- readRDS("output/ml_results.rds")
 
@@ -184,9 +184,8 @@ model_comp <- data.frame(
                    "Elastic Net\n(3 pred)", "Elastic Net\n(10 pred)"),
                  levels = c("OLS\n(3 pred)", "Ridge\n(3 pred)", "Lasso\n(3 pred)", 
                             "Elastic Net\n(3 pred)", "Elastic Net\n(10 pred)")),
-  RMSE = ml_results$comparison_3pred$CV_RMSE
+  RMSE = c(ml_results$comparison_3pred$CV_RMSE, enet_expanded_rmse)
 )
-model_comp$RMSE[5] <- enet_expanded_rmse
 
 fig8 <- ggplot(model_comp, aes(x = Model, y = RMSE, fill = Model == "Elastic Net\n(10 pred)")) +
   geom_col(show.legend = FALSE) +
